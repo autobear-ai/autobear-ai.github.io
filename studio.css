@@ -1,4 +1,4 @@
-/* AutoBear's visual identity and interactive engineering studio */
+﻿/* AutoBear's visual identity and interactive engineering studio */
 :root{--bg:#091323;--panel:#122039;--text:#f0f6ff;--muted:#b3c3d9;--line:#293d58;--green:#78dff4;--lavender:#b9aaff}
 body{background:radial-gradient(ellipse at 78% 8%,#182c49 0,transparent 35rem),var(--bg)}
 .header{padding-block:19px;border-color:#2a3a50}
@@ -121,3 +121,83 @@ body{background:radial-gradient(ellipse at 78% 8%,#182c49 0,transparent 35rem),r
 .walk-result{color:#b8f3d0;background:#14372f;border-color:#4e907b}
 ::selection{background:#41518a;color:#fff}
 @media(prefers-reduced-motion:reduce){.hero-dot{animation:none}.agent-studio,.project-visual,.project-jumps a,.studio-tabs button,.chart-node,.walk-node-symbol{transition:none}}
+/* Justin-inspired charcoal palette with Anunay-inspired network effects */
+:root{--bg:#0a0a0a;--panel:#151515;--text:#ededed;--muted:#ababab;--line:#2c2c2c;--green:#cbd7ce;--lavender:#c8c8c8}
+body{isolation:isolate;background-color:#0a0a0a;background-image:radial-gradient(ellipse at 5% 18%,#5b41251f 0,transparent 34rem),radial-gradient(ellipse at 92% 12%,#15413c2e 0,transparent 38rem),radial-gradient(ellipse at 55% 84%,#152c2512 0,transparent 34rem)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.23;background-image:radial-gradient(circle at 18px 22px,#64e898 0 1.3px,transparent 2px),radial-gradient(circle at 134px 88px,#64e898 0 1px,transparent 1.8px),radial-gradient(circle at 202px 166px,#64e898 0 1px,transparent 1.8px),linear-gradient(32deg,transparent 49.75%,#64e89855 50%,transparent 50.25%),linear-gradient(148deg,transparent 49.75%,#64e89838 50%,transparent 50.25%);background-size:250px 210px;animation:network-drift 64s linear infinite}
+@keyframes network-drift{to{background-position:250px 0,-250px 0,250px 0,-250px 0,250px 0}}
+.header{background:#111111c9;border:1px solid #ffffff1c;border-radius:14px;padding-inline:22px;box-shadow:0 12px 48px #0008,inset 0 1px #ffffff0c;backdrop-filter:blur(14px)}
+.brand,.header nav,.eyebrow,.tag,.project-jumps a,.studio-badge,.walk-result{font-family:Consolas,'Courier New',monospace}
+.brand .mark{background:#161916;border:1px solid #555e57;color:#ededed;box-shadow:0 0 16px #71de9822}
+a:focus-visible,summary:focus-visible,.studio-tabs button:focus-visible,.walk-controls button:focus-visible,.walk-select:focus-visible{outline-color:#e5e5e5}
+.hero h1 em{color:#e9ecea;text-shadow:0 0 24px #d2ddd422}
+.hero-dot{background:#79e8a2;box-shadow:0 0 0 0 #79e8a240,0 0 14px #79e8a277;animation:signal-pulse 3.2s ease-out infinite}
+@keyframes signal-pulse{65%{box-shadow:0 0 0 7px #79e8a200,0 0 17px #79e8a288}100%{box-shadow:0 0 0 0 #79e8a200,0 0 14px #79e8a266}}
+.button,.hero-actions .button{background:#ededed;color:#111;border:1px solid #fff;box-shadow:0 0 0 #64e89800;transition:box-shadow .2s,border-color .2s,transform .2s}
+.button:hover{background:#fff;box-shadow:0 0 22px #64e89855;border-color:#a8ffc3;transform:translateY(-1px)}
+.proof,.agent-studio,.project-visual,.interactive-panel,.connection-visual{background:linear-gradient(145deg,#191a19d9,#111211df);border-color:#ffffff24;box-shadow:0 20px 62px #0009,inset 0 1px #ffffff0b;backdrop-filter:blur(16px)}
+.proof{box-shadow:0 16px 46px #0009,inset 0 1px #ffffff0b}
+.scope-band{background:#111211aa;border-color:#ffffff18}
+.project-jumps a,.studio-tabs{background:#101110e8;border-color:#ffffff24}
+.project-jumps a:hover{background:#191d1a;border-color:#64e89877;box-shadow:0 0 18px #64e89817}
+.studio-badge{background:#151615;border-color:#ffffff2e;color:#dedede}
+.studio-art{background-image:radial-gradient(ellipse at center,#ffffff0a,transparent 65%),radial-gradient(#d8e2db20 1px,transparent 1px)}
+.orbit-art defs #coreGlow stop:first-child{stop-color:#737d75!important}
+.orbit-art defs #coreGlow stop:last-child{stop-color:#151715!important}
+.orbit-art defs #orbitLine stop:first-child{stop-color:#d6ddd7!important}
+.orbit-art defs #orbitLine stop:last-child{stop-color:#73d99a!important}
+.orbit-art [stroke]{stroke:#657169!important}
+.orbit-art .studio-node rect{fill:#151815!important;stroke:#737d75!important}
+.orbit-art .studio-node path[stroke]{stroke:#d5ded7!important}
+.orbit-art .orbit-sparks,.orbit-art .orbit-sparks circle{fill:#d7ded8!important}
+.orbit-art .orbit-sparks circle[fill="#b7a7ff"]{fill:#7be0a0!important}
+.agent-studio:hover,.project-visual:hover,.interactive-panel:hover,.connection-visual:hover{border-color:#73d99a88;box-shadow:0 20px 62px #000a,0 0 28px #64e8981b,inset 0 1px #ffffff10}
+.studio-tabs button{color:#bdbdbd}
+.studio-tabs button[aria-pressed=true]{background:#262a27!important;border-color:#73d99a99!important;color:#f2f3f2!important;box-shadow:0 0 0 2px #64e89818,0 0 18px #64e89820}
+.featured-project{background:linear-gradient(110deg,#ffffff08,transparent 75%)}
+.featured-project .tag,.tag{background:#171917;border-color:#ffffff35;color:#d7ded8}
+.chart-graph{background-image:radial-gradient(#cdd8d01e 1px,transparent 1px)}
+.chart-edge{stroke:#626d65}
+.chart-edge.is-active{stroke:#80e5a3;filter:drop-shadow(0 0 3px #64e89877)}
+.chart-arrow{fill:#c9d0ca}
+.chart-node{background:#171817;border-color:#414641;color:#d8ded9}
+.chart-node span{color:#b4bcb6}
+.chart-node.is-active{background:#202722;border-color:#81e6a4;color:#f2f4f2;box-shadow:0 0 0 3px #64e89818,0 0 18px #64e89824}
+.chart-node.is-visited{background:#151a16;border-color:#639773;color:#dce9df}
+.walk-node-symbol{background:#171817;border-color:#414641;color:#d1d7d2}
+.walk-node:not(:last-child)::after{background:#4a504b}
+.walk-node.is-active .walk-node-symbol{background:#202722;border-color:#81e6a4;color:#f2f4f2;box-shadow:0 0 0 3px #64e89818,0 0 18px #64e89824}
+.walk-node.is-visited .walk-node-symbol{background:#151a16;border-color:#639773;color:#dce9df}
+.walk-select{background-color:#111;color:#ededed;border-color:#555}
+.walk-result{color:#e0e0e0;background:#171817;border-color:#555}
+.walk-controls button{background:#181918;border-color:#555;color:#ededed}
+.walk-controls button:hover:not(:disabled){border-color:#73d99a;box-shadow:0 0 14px #64e89820}
+.walk-controls .walk-play{background:#ededed;border-color:#fff;color:#111}
+::selection{background:#555f58;color:#fff}
+@media(prefers-reduced-motion:reduce){body::before,.hero-dot{animation:none}}/* Tighter portfolio rhythm and pointer-responsive network lighting */
+.hero{padding-block:clamp(42px,5vw,72px)}
+.section{padding-block:clamp(50px,4.8vw,66px)}
+.section-heading{margin-bottom:26px}
+.project{gap:clamp(28px,4vw,54px);padding-bottom:48px;margin-bottom:48px}
+.project-jumps{margin-bottom:24px}
+#projects>.project{padding-top:24px}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(310px circle at var(--pointer-x,50vw) var(--pointer-y,30vh),#67e99d28 0,transparent 72%);transition:opacity .18s ease}
+body.has-pointer::after{opacity:1}
+@media(prefers-reduced-motion:reduce){body::after{transition:none}}
+/* Compact walkthrough output and add a restrained green heading accent. */
+.walk-output{min-height:108px}
+.walk-controls{margin-top:10px}
+.section-heading h2::after,.approach h2::after,.about h2::after,.contact-section h2::after,.project-copy>h3::after,.interactive-panel h4::after{
+  content:"";display:block;width:48px;height:3px;margin-top:12px;border-radius:99px;
+  background:linear-gradient(90deg,#73d99a,#b8ef9a);box-shadow:0 0 16px #73d99a55
+}
+.project-copy>h3,.section-heading h2,.approach h2,.about h2,.contact-section h2,.interactive-panel h4{
+  text-shadow:0 0 22px #73d99a16
+}
+@media(max-width:680px){.walk-output{min-height:122px}}
+.cursor-web{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity .2s ease}
+.cursor-web.is-visible{opacity:.5}
+body>:not(.cursor-web){position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.cursor-web{display:none!important}}
+.hero-name{width:max-content;max-width:100%;margin:0 0 7px;color:#a8efbc;font-size:clamp(25px,2.7vw,34px);font-weight:750;letter-spacing:-.045em;line-height:1.12;text-shadow:0 0 26px #73d99a55}
+.hero-name::after{content:"";display:block;width:38%;height:2px;margin-top:8px;border-radius:99px;background:linear-gradient(90deg,#73d99a,transparent)}
