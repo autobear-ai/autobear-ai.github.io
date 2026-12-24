@@ -71,3 +71,53 @@ nav{font-size:15px}nav a:hover,.text-link:hover{color:var(--green)}
 .host-graph .walk-node[data-node="2"]{grid-column:2;grid-row:2}
 .host-graph .walk-node[data-node="3"]{grid-column:1;grid-row:2}
 @media(prefers-reduced-motion:reduce){.connection-flow.flow-active{animation:none}}
+
+/* Project flowcharts */
+.featured-project{position:relative;background:linear-gradient(110deg,#13243b88,transparent 75%);border-radius:16px;padding-inline:clamp(12px,2vw,28px)}
+.featured-project .tag{background:#19475b;color:#a9efff;border-color:#5aa8bc}
+.featured-project h3{font-size:clamp(34px,4vw,52px);letter-spacing:-.045em}
+.chart-graph{position:relative;width:100%;aspect-ratio:400/220;margin:28px 0 22px;background:radial-gradient(#607a983b 1px,transparent 1px);background-size:16px 16px;border-radius:10px}
+.chart-graph svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chart-edge{fill:none;stroke:#496987;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chart-edge.is-active{stroke:#8ce8f8;stroke-width:3;stroke-dasharray:6 4;animation:flow-dashes 1s linear 3}
+.chart-node{position:absolute;transform:translate(-50%,-50%);width:22%;min-height:24%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;background:#172b45;border:1px solid #4d6886;border-radius:9px;text-align:center;padding:4px 2px;color:#bdcde0;z-index:1}
+.chart-node span{font-size:18px;line-height:1.1;color:#91afcf}
+.chart-node strong{font:600 clamp(10px,1vw,13px)/1.2 'Segoe UI',Arial,sans-serif}
+.chart-node.is-active{background:#20536a;border-color:#8ce8f8;color:#e1faff;box-shadow:0 0 0 3px #78dff425}
+.chart-node.is-active span,.chart-node.is-visited span{color:#99ead2}
+.chart-node.is-visited{border-color:#558c80}
+@media(max-width:680px){.featured-project{padding-inline:0}.chart-node span{font-size:15px}.chart-node strong{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.chart-edge.is-active{animation:none}}
+.chart-arrow{fill:#75a6c0;pointer-events:none}
+.chart-graph.detailed{background-size:18px 18px}
+.chart-graph.detailed .chart-node{gap:2px;padding:4px 3px}
+.chart-graph.detailed .chart-node span{font-size:15px}
+.chart-graph.detailed .chart-node strong{font-size:clamp(9px,.9vw,12px);overflow-wrap:anywhere}
+@media(max-width:680px){.chart-graph.detailed .chart-node{padding:3px 2px}.chart-graph.detailed .chart-node span{font-size:13px}.chart-graph.detailed .chart-node strong{font-size:9px}}
+
+/* Brighter interaction cues keep the QA studio lively without changing its calm base. */
+body{background:radial-gradient(ellipse at 78% 8%,#182c49 0,transparent 35rem),radial-gradient(ellipse at 8% 44%,#25215055 0,transparent 34rem),radial-gradient(ellipse at 92% 78%,#153b3950 0,transparent 32rem),var(--bg)}
+.hero-dot{animation:signal-pulse 2.8s ease-in-out infinite}
+@keyframes signal-pulse{50%{box-shadow:0 0 0 5px #78dff41a,0 0 22px #78dff4aa}}
+.agent-studio{transition:border-color .25s,box-shadow .25s,transform .25s}
+.agent-studio:hover{border-color:#6888ac;box-shadow:0 24px 72px #03091377,0 0 32px #8e7bff12}
+.studio-tabs button{transition:background .2s,color .2s,border-color .2s,transform .2s}
+.studio-tabs button[aria-pressed=true]{background:linear-gradient(115deg,#224862,#383766);border-color:#78cce4;color:#f0fbff;box-shadow:inset 0 0 16px #ad9dff19}
+.studio-tabs button:hover{transform:translateY(-1px)}
+.project-visual{transition:border-color .22s,box-shadow .22s,transform .22s}
+.project-visual:hover{border-color:#5c83a5;box-shadow:0 16px 38px #050b1666,0 0 26px #78dff412;transform:translateY(-2px)}
+.project-jumps a{transition:background .2s,border-color .2s,color .2s,transform .2s}
+.project-jumps a:hover{background:#19374a;transform:translateY(-2px)}
+.chart-node{transition:background .22s,border-color .22s,color .22s,box-shadow .22s}
+.chart-node.is-active{background:linear-gradient(140deg,#20536a,#34345b);border-color:#a0edff;box-shadow:0 0 0 3px #78dff425,0 0 20px #9e8aff20}
+.chart-node.is-visited{background:#17372f;border-color:#63aa8d;color:#ddfff0}
+.chart-node.is-visited span{color:#a8f0c7}
+.featured-project .tag{background:linear-gradient(100deg,#19475b,#2e315a);color:#c5f5ff;border-color:#6c9bb8}
+.walk-node-symbol{transition:background .22s,border-color .22s,color .22s,box-shadow .22s,transform .22s}
+.walk-node.is-active .walk-node-symbol{background:linear-gradient(140deg,#20516a,#34345b);border-color:#a0edff;box-shadow:0 0 0 5px #74d7ef16,0 0 24px #9c8cff30;transform:translateY(-2px)}
+.walk-node.is-visited .walk-node-symbol{color:#b7f4d0;background:#17372f;border-color:#63aa8d}
+.walk-meter span{background:linear-gradient(90deg,#78dff4,#b9aaff 58%,#8be3ad)}
+.walk-controls .walk-play{background:linear-gradient(100deg,#83d9ec,#a9adff);border-color:#9deaff;color:#08182b}
+.walk-result{color:#b8f3d0;background:#14372f;border-color:#4e907b}
+::selection{background:#41518a;color:#fff}
+@media(prefers-reduced-motion:reduce){.hero-dot{animation:none}.agent-studio,.project-visual,.project-jumps a,.studio-tabs button,.chart-node,.walk-node-symbol{transition:none}}
