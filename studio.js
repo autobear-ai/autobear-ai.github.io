@@ -148,12 +148,7 @@
 
   // Move one small, prepainted web during native touch scrolling.
   let touchWeb;
-  let touchFrame = 0;
-  let touchX = 0;
-  let touchY = 0;
   function hideTouchWeb() {
-    cancelAnimationFrame(touchFrame);
-    touchFrame = 0;
     touchWeb?.classList.remove('is-visible');
   }
   function followTouch(event) {
@@ -167,14 +162,9 @@
       touchWeb.setAttribute('aria-hidden', 'true');
       document.body.append(touchWeb);
     }
-    touchX = event.touches[0].clientX - 64;
-    touchY = event.touches[0].clientY - 64;
-    if (touchFrame) return;
-    touchFrame = requestAnimationFrame(() => {
-      touchFrame = 0;
-      touchWeb.style.transform = 'translate3d(' + touchX + 'px,' + touchY + 'px,0)';
-      touchWeb.classList.add('is-visible');
-    });
+    const { clientX, clientY } = event.touches[0];
+    touchWeb.style.transform = `translate3d(${clientX - 64}px, ${clientY - 64}px, 0)`;
+    if (event.type === 'touchstart') touchWeb.classList.add('is-visible');
   }
   const passive = { passive: true };
   window.addEventListener('touchstart', followTouch, passive);
