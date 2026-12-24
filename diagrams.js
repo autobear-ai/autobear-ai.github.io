@@ -8,7 +8,7 @@ const layouts = {
   },
   life: {
     width: 400, height: 480, nodeWidth: 18, nodeHeight: 12.5,
-    labels: ['API / Telegram', 'Chat allowlist', 'Command router', 'News / Market / World', 'RSS / mock fallback', '/brief', 'Market → News → World', 'Watch points + format', '/trade /jobs /reel', 'Draft + approval record', 'Approval API status', '/finance /resume', 'Finance stub / Resume save', 'Agent response', 'Unsupported command'],
+    labels: ['API / Telegram', 'Chat allowlist', 'Command router', 'News / Market / World', 'RSS / mock fallback', '/brief', 'Market → News → World', 'Watch points + format', '/trade /jobs /reel', 'Draft + approval record', 'Approval API status', '/finance /resume', 'Finance stub / Resume save', 'Agent response', 'Unknown or unwired command'],
     points: [[200,30],[200,95],[200,160],[40,240],[40,315],[120,240],[120,315],[120,390],[200,240],[200,315],[360,390],[280,240],[280,315],[200,450],[360,315]],
     edges: [[0,1,'M200 30 V95'],[1,2,'M200 95 V160'],[2,3,'M200 160 H40 V240'],[3,4,'M40 240 V315'],[4,13,'M40 315 V450 H200'],[2,5,'M200 160 H120 V240'],[5,6,'M120 240 V315'],[6,7,'M120 315 V390'],[7,13,'M120 390 H200 V450'],[2,8,'M200 160 V240'],[8,9,'M200 240 V315'],[9,13,'M200 315 V450'],[9,10,'M200 315 V390 H360'],[2,11,'M200 160 H280 V240'],[11,12,'M280 240 V315'],[12,13,'M280 315 H200 V450'],[2,14,'M200 160 H360 V315'],[14,13,'M360 315 V450 H200']]
   },
@@ -124,8 +124,8 @@ const walks = {
       unsupported: {name:'Unknown command', steps:[
         [0,'Accept command','An unsupported command arrives through an interface.','command received'],
         [1,'Check Telegram access','Telegram access is checked first when an allowlist is configured.','access checked'],
-        [2,'Search for a route','No specialist claims the command.','no match'],
-        [14,'Return unsupported status','The router returns an unsupported-command response.','unsupported'],
+        [2,'Search for a route','The router looks for a matching specialist. Telegram /approve and /reject do not currently have a connected handler.','no match'],
+        [14,'Return unsupported status','Commands without a matching handler return unsupported. This includes Telegram /approve and /reject; no proposed action is executed.','unsupported'],
         [13,'Show the response','Telegram displays a help message for unsupported commands.','help response']
       ]}
     },
