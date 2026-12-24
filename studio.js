@@ -145,4 +145,42 @@
   reducedMotion.addEventListener('change', event => {
     if (event.matches) hidePointerEffects();
   });
+
+  // Move one small, prepainted web during native touch scrolling.
+  let touchWeb;
+  let touchFrame = 0;
+  let touchX = 0;
+  let touchY = 0;
+  function hideTouchWeb() {
+    cancelAnimationFrame(touchFrame);
+    touchFrame = 0;
+    touchWeb?.classList.remove('is-visible');
+  }
+  function followTouch(event) {
+    if (paused || motion.matches || event.touches.length !== 1) {
+      hideTouchWeb();
+      return;
+    }
+    if (!touchWeb) {
+      touchWeb = document.createElement('div');
+      touchWeb.className = 'touch-web';
+      touchWeb.setAttribute('aria-hidden', 'true');
+      document.body.append(touchWeb);
+    }
+    touchX = event.touches[0].clientX - 64;
+    touchY = event.touches[0].clientY - 64;
+    if (touchFrame) return;
+    touchFrame = requestAnimationFrame(() => {
+      touchFrame = 0;
+      touchWeb.style.transform = 'translate3d(' + touchX + 'px,' + touchY + 'px,0)';
+      touchWeb.classList.add('is-visible');
+    });
+  }
+  const passive = { passive: true };
+  window.addEventListener('touchstart', followTouch, passive);
+  window.addEventListener('touchmove', followTouch, passive);
+  window.addEventListener('touchend', hideTouchWeb, passive);
+  window.addEventListener('touchcancel', hideTouchWeb, passive);
+  window.addEventListener('blur', hideTouchWeb);
+  motion.addEventListener('change', hideTouchWeb);
 })();
