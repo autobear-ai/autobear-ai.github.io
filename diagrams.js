@@ -129,7 +129,7 @@ const walks = {
         [13,'Show the response','Telegram displays a help message for unsupported commands.','help response']
       ]}
     },
-    caption:'Command map includes /news, /market, /world, /brief, /trade, /finance, /resume, /jobs and /reel. Drafts return with an approval ID; a later API webhook records decision status without executing actions. Telegram /approve and /reject are not wired to that endpoint and currently route as unsupported. Live Telegram and RSS feeds were not verified.'
+    caption:'Command map includes /news, /market, /world, /brief, /trade, /finance, /resume, /jobs and /reel, plus the /health and /whoami utility routes. Drafts return with an approval ID; a later API webhook records decision status without executing actions. Telegram /approve and /reject are not wired to that endpoint and currently route as unsupported. Live Telegram and RSS feeds were not verified.'
   },
   host: {
     title: 'Browser and native host connection',
