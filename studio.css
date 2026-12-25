@@ -1,4 +1,4 @@
-﻿/* AutoBear's visual identity and interactive engineering studio */
+/* AutoBear's visual identity and interactive engineering studio */
 :root{--bg:#091323;--panel:#122039;--text:#f0f6ff;--muted:#b3c3d9;--line:#293d58;--green:#78dff4;--lavender:#b9aaff}
 body{background:radial-gradient(ellipse at 78% 8%,#182c49 0,transparent 35rem),var(--bg)}
 .header{padding-block:19px;border-color:#2a3a50}
@@ -208,7 +208,7 @@ body > .touch-web {
   transition: opacity 140ms ease-out;
   background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%238de6ab' stroke-width='.9'%3E%3Cpath d='M16 45L49 18 87 30 110 72 79 105 32 94 16 45M49 18L64 64 87 30M16 45L64 64 110 72M32 94L64 64 79 105'/%3E%3C/g%3E%3Cg fill='%23bef3ca'%3E%3Ccircle cx='16' cy='45' r='2'/%3E%3Ccircle cx='49' cy='18' r='2'/%3E%3Ccircle cx='87' cy='30' r='2'/%3E%3Ccircle cx='110' cy='72' r='2'/%3E%3Ccircle cx='79' cy='105' r='2'/%3E%3Ccircle cx='32' cy='94' r='2'/%3E%3C/g%3E%3C/svg%3E");
 }
-body > .touch-web.is-visible { opacity: .2; }
+body > .touch-web.is-visible { opacity: .34; }
 @media (prefers-reduced-motion: reduce) { body > .touch-web { display: none; } }
 body>:not(.cursor-web,.touch-web){position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.cursor-web{display:none!important}}
