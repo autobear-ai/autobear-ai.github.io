@@ -192,7 +192,7 @@ for (const panel of document.querySelectorAll('[data-walk]')) {
     '<h4>'+config.title+'</h4><label class="walk-label" for="scenario-'+id+'">Explore a scenario</label>'+
     '<select id="scenario-'+id+'" class="walk-select">'+Object.entries(config.scenarios).map(([key,s]) => '<option value="'+key+'">'+s.name+'</option>').join('')+'</select>'+
     '<div class="chart-graph '+(layout.labels.length>6?'detailed':'')+'" style="aspect-ratio:'+layout.width+' / '+layout.height+'" role="group" aria-label="Complete project flowchart"><svg viewBox="0 0 '+layout.width+' '+layout.height+'" preserveAspectRatio="none" aria-hidden="true">'+edges+'</svg>'+nodes+'</div>'+
-    '<div class="walk-meter" aria-hidden="true"><span></span></div><div class="walk-output" role="status" aria-live="polite" aria-atomic="true"><span class="walk-result"></span><h5></h5></div>'+
+    '<div class="walk-meter" aria-hidden="true"><span></span></div><div class="walk-output" role="status" aria-live="polite" aria-atomic="true"><span class="walk-result"></span><h5></h5><p></p></div>'+
     '<div class="walk-controls"><button type="button" class="walk-play">Play walkthrough</button><button type="button" class="walk-next">Next step</button><button type="button" class="walk-reset">Reset</button></div>'+
     '<p class="walk-caption">'+config.caption+'</p>';
   panel.querySelectorAll('.chart-edge').forEach(edge=>{
